@@ -1,0 +1,12 @@
+{
+  "name": "ollama-chat-app",
+  "version": "0.1.0",
+  "description": "Simple AI chat app using Ollama as the model backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

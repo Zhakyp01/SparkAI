@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SparkAI Chat</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <h2>SparkAI</h2>
+          <button class="close-sidebar" id="closeSidebar">✕</button>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          New Chat
+        </button>
+
+        <div class="chat-history-section">
+          <h3>Chat History</h3>
+          <div id="chatHistory" class="chat-history-list"></div>
+        </div>
+      </aside>
+
+      <!-- Main Chat Area -->
+      <div class="chat-container">
+        <div class="chat-header">
+          <button class="hamburger" id="hamburger">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <h1>SparkAI</h1>
+          <div class="header-spacer"></div>
+        </div>
+
+        <div id="chat-window" class="chat-window"></div>
+
+        <div class="chat-footer">
+          <div class="action-buttons">
+            <button class="action-btn" id="voiceBtn" title="Voice Chat">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+            </button>
+            <button class="action-btn" id="fileBtn" title="Upload File">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </button>
+          </div>
+
+          <form id="chat-form" class="chat-form">
+            <div class="input-wrapper">
+              <textarea id="chat-input" placeholder="Ask SparkAI something..." rows="1"></textarea>
+              <button type="submit" class="send-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <input type="file" id="fileInput" style="display: none;" />
+
+    <!-- Voice Chat Modal -->
+    <div id="voiceModal" class="voice-modal">
+      <div class="voice-container">
+        <button class="voice-close" id="voiceClose">✕</button>
+        <div class="voice-waveform">
+          <div class="wave"></div>
+          <div class="wave"></div>
+          <div class="wave"></div>
+          <div class="wave"></div>
+          <div class="wave"></div>
+        </div>
+        <p class="voice-status" id="voiceStatus">Listening...</p>
+        <button class="voice-stop-btn" id="voiceStopBtn">Stop</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
